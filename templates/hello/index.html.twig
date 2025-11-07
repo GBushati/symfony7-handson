@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div>
+    {% if messages | length > 0 %}
+        <h2>Showing messages</h2>
+        <ul>
+        {% for key,message in messages | slice(0, limit) %}
+        {% if date(message.created) < date('-3 months') %}
+            <h1>
+                Older than 3 months
+            </h1>
+            <div>
+                <a href = "{{path('app_message', {'id': key}) }}">{{ message.message }}</a>
+            </div>
+            <div>
+                {{ message.created }}
+            </div>
+        {% endif %}
+        {% endfor %}
+        </ul>
+    {% else %}
+        <h2>There are no elements</h2>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+    {% block body %}
+<div>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.text }}</p>
+    <small>Posted on {{ post.datetime|date('Y-m-d H:i') }}</small>
+</div>
+{% endblock %}
